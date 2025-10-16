@@ -1,0 +1,355 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanjay CP — Hacker Portfolio</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <meta name="description" content="Hacker themed portfolio for Sanjay CP — Cybersecurity & SOC Analyst">
+
+  <style>
+    :root{
+      --bg:#050607;
+      --panel:#071117;
+      --neon:#00ff99;
+      --muted:#7c8a8f;
+      --accent:#6be3ff;
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      background:radial-gradient(ellipse at center,#001219 0%, #000409 60%), var(--bg);
+      color:#c9fce3;
+      font-family:Inter,'Share Tech Mono',monospace;
+    }
+    *{box-sizing:border-box}
+
+    /* Matrix-like background */
+    canvas#matrix{position:fixed;inset:0;z-index:0;opacity:0.22;filter:blur(0.5px)}
+
+    /* main layout */
+    .wrap{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:320px 1fr;gap:28px;padding:32px;align-items:start}
+
+    /* Sidebar */
+    .sidebar{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:22px;border:1px solid rgba(0,255,153,0.06);backdrop-filter:blur(6px);box-shadow:0 6px 40px rgba(1,255,150,0.03)}
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .avatar{width:140px;height:140px;border-radius:50%;overflow:hidden;border:2px solid rgba(0,255,153,0.12);box-shadow:0 8px 30px rgba(0,255,153,0.03)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1.name{font-family:'Share Tech Mono';font-size:20px;margin:12px 0 4px;color:var(--neon)}
+    p.role{font-size:12px;color:var(--accent);margin:0}
+    .socials{display:flex;gap:10px;margin-top:12px}
+    .socials a{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);display:inline-grid;place-items:center;color:var(--neon);text-decoration:none}
+
+    /* Main cards */
+    .content{padding:6px 2px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.008));border-radius:12px;padding:20px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Hero */
+    .hero{display:flex;align-items:center;gap:30px}
+    .terminal{flex:1;background:linear-gradient(180deg,rgba(0,0,0,0.35),rgba(255,255,255,0.01));padding:22px;border-radius:10px;border:1px solid rgba(0,255,153,0.06);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .terminal h2{margin:0;font-family:'Share Tech Mono';font-size:28px;color:var(--neon)}
+    .meta{margin-top:8px;color:var(--muted);font-size:14px}
+    .typed{display:inline-block;color:var(--accent);font-family:'Share Tech Mono';}
+
+    /* Stats */
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{flex:1;background:var(--glass);padding:12px;border-radius:8px;text-align:center;border:1px solid rgba(0,255,153,0.03)}
+    .stat h3{margin:0;color:var(--neon)}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Skills bars */
+    .skill{margin-bottom:12px}
+    .skill .label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+    .bar{height:10px;background:rgba(255,255,255,0.03);border-radius:8px;overflow:hidden;margin-top:6px}
+    .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--neon),var(--accent));border-radius:8px}
+
+    /* Projects grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .project{padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    .project h4{margin:0 0 6px;font-family:'Share Tech Mono';color:var(--neon)}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form .row{display:flex;gap:8px}
+    form input,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    form button{padding:10px 14px;border-radius:8px;background:transparent;border:1px solid var(--neon);color:var(--neon);cursor:pointer}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media(max-width:880px){.wrap{grid-template-columns:1fr;padding:18px}.contact-grid{grid-template-columns:1fr}.sidebar{order:2}}
+
+    .glitch{position:relative}
+    .glitch::after{content:'';position:absolute;left:-2px;top:2px;right:-2px;bottom:2px;border-radius:8px;box-shadow:0 0 24px rgba(0,255,153,0.06);pointer-events:none}
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="wrap">
+  <aside class="sidebar card">
+    <div class="profile">
+      <div class="avatar"><img src="/assets/img/5e89b19c-cf07-4b1f-8668-877c2eb3ff3e (1).png" alt="Sanjay"></div>
+      <h1 class="name">Sanjay C P</h1>
+      <p class="role">Cybersecurity &amp; SOC Analyst</p>
+      <div class="socials" aria-hidden>
+        <a href="https://twitter.com/yourhandle" target="_blank" title="Twitter">T</a>
+        <a href="https://github.com/sanjay-cp" target="_blank" title="GitHub">G</a>
+        <a href="https://www.instagram.com/yourprofile" target="_blank" title="Instagram">I</a>
+        <a href="https://www.linkedin.com/in/sanjaycp20/" target="_blank" title="LinkedIn">L</a>
+      </div>
+
+
+    <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,153,0.06),transparent);margin:16px 0">
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;color:var(--accent);font-size:14px">Quick Info</h3>
+      <p style="margin:0;color:var(--muted);font-size:13px">Malappuram, Kerala • Available for freelance • cpsanjaykohinoor@gmail.com</p>
+    </div>
+
+    <div class="card">
+  <h3 style="margin:0 0 8px;color:var(--accent);font-size:14px">Skills</h3>
+
+ <div class="skills-container">
+  <div class="skill">
+    <div class="label"><span>Vulnerability Assessment</span></div>
+    <div class="bar"><i style="width:90%"></i></div>
+  </div>
+
+  <div class="skill">
+    <div class="label"><span>Network Security</span></div>
+    <div class="bar"><i style="width:85%"></i></div>
+  </div>
+
+  <div class="skill">
+    <div class="label"><span>Security Operations</span></div>
+    <div class="bar"><i style="width:80%"></i></div>
+  </div>
+
+  <div class="skill">
+    <div class="label"><span>Penetration Testing</span></div>
+    <div class="bar"><i style="width:88%"></i></div>
+  </div>
+
+  <div class="skill">
+    <div class="label"><span>Web Application Security</span></div>
+    <div class="bar"><i style="width:82%"></i></div>
+  </div>
+
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;color:var(--accent);font-size:14px">Certifications</h3>
+      <p style="margin:0;color:var(--muted);font-size:13px">Offenso Certified Security Professional — Offenso Hackers Academy, Calicut, <strong>May 2025 – Present</strong></p>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:13px">Diploma in Computer Application — G Net Kohinoor, <strong>October 2022</strong></p>
+    </div>
+
+    <footer style="margin-top:10px;text-align:center;color:var(--muted);font-size:12px">
+      © <span class="sitename">SanjayCP</span>
+    </footer>
+  </aside>
+
+  <section class="content">
+    <div class="hero card glitch">
+      <div class="terminal">
+        <h2>Hi, I'm Sanjay — <span style="color:var(--neon)">Cybersecurity</span> <span class="typed" id="typed"></span></h2>
+        <p class="meta">Cybersecurity analyst with proven skills in penetration testing, vulnerability assessment, and ethical hacking.
+Experienced with industry tools such as Metasploit, Burp Suite, and Wireshark to identify and mitigate security risks.
+Committed to safeguarding systems through proactive defense strategies and continuous upskilling in the evolving
+cybersecurity field.</p>
+
+        <div class="stats">
+          <div class="stat"><h3>CTF builder</h3><p></p></div>
+          <div class="stat"><h3>24/7</h3><p></p></div>
+          <div class="stat"><h3>Vulns found</h3><p></p></div>
+        </div>
+      </div>
+
+      <div style="width:360px;">
+        <div class="card" style="height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+          <h3 style="margin:0;color:var(--neon);font-family:'Share Tech Mono'">Live Console</h3>
+          <pre id="console" style="width:100%;height:120px;overflow:auto;margin-top:10px;background:#00000010;padding:8px;border-radius:6px;border:1px dashed rgba(0,255,153,0.06);color:var(--neon)"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;color:var(--accent)">Selected Projects</h3>
+      <div class="grid">
+        <div class="project"><h4>Web CTF: Pirate Ports</h4><p>Very hard web exploitation challenge with CSS-based hiding and IDOR bypasses.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;color:var(--accent)">Experience</h3>
+      <p style="color:var(--muted);margin:0 0 8px">Fresher</p>
+      <p style="color:var(--muted);margin:0 0 8px"></p>
+    </div>
+
+    <div class="card" style="padding:20px;max-width:600px;">
+  <h3 style="margin:0 0 12px;color:var(--accent)">Resume</h3>
+
+  <!-- Name, Contact & Title -->
+  <p style="color:var(--muted);margin:0 0 12px">
+    <strong>Name:</strong> Sanjay C P<br>
+    <strong>Contact:</strong> 8893653454<br>
+    <strong>Professional Title:</strong> Cybersecurity Analyst
+  </p>
+
+  <!-- Skills -->
+  <p style="color:var(--muted);margin:0 0 12px">
+    <strong>Skills:</strong> Network Security, Penetration Testing, Vulnerability Assessment, SOC Operations, Security Awareness Training, Application Security, Python, Docker, Cpp
+  </p>
+
+  <!-- Education -->
+  <p style="color:var(--muted);margin:0 0 12px">
+    <strong>Education:</strong> B.Com — Calicut University
+  </p>
+
+  <!-- Certifications -->
+  <p style="color:var(--muted);margin:0 0 12px">
+    <strong>Certifications:</strong><br>
+    - Offenso Certified Security Professional — Offenso Hackers Academy, Calicut (May 2025 )<br>
+    - Diploma in Computer Application — Kerala State Rutronicx
+  </p>
+</div>
+
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;color:var(--accent)">Tools &amp; Platforms</h3>
+      <ul style="margin:8px 0 0;color:var(--muted);padding-left:18px">
+        <li>Kali Linux — pentesting distro (nmap, john, hydra etc.)</li>
+        <li>Nmap — network discovery &amp; port scanning</li>
+        <li>Google Dorks — OSINT &amp; reconnaissance queries</li>
+        <li>Metasploit — exploitation framework &amp; modules</li>
+        <li>Nessus — vulnerability scanning &amp; reports</li>
+        <li>Burp Suite Professional — web proxy, scanner, intruder</li>
+        <li>John the Ripper — password cracking &amp; wordlists</li>
+        <li>Wireshark — packet capture &amp; analysis</li>
+        <li>Python &amp; Bash — scripting and automation</li>
+        <li>Docker — containerised labs and tooling</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;color:var(--accent)">Contact &amp; Hire</h3>
+      <div class="contact-grid">
+        <form id="contactForm">
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input type="text" id="nm" name="name" placeholder="Your name" required>
+            <input type="email" id="em" name="email" placeholder="Your email" required>
+          </div>
+          <div style="margin-bottom:8px"><input type="text" id="subj" name="subject" placeholder="Subject" required></div>
+          <div style="margin-bottom:8px"><textarea id="msg" name="message" rows="6" placeholder="Message" required></textarea></div>
+          <div style="display:flex;gap:8px;align-items:center"><button type="submit">Send Message</button><small style="color:var(--muted)">Or email: cpsanjaykohinoor@gmail.com</small></div>
+        </form>
+
+        <aside style="padding:14px;background:linear-gradient(180deg,rgba(0,0,0,0.2),transparent);border-radius:8px;border:1px solid rgba(255,255,255,0.02)">
+          <h4 style="margin:0 0 8px;color:var(--neon)">Location</h4>
+          <p style="margin:0;color:var(--muted)">Malappuram, Kerala</p>
+          <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,153,0.04),transparent);margin:12px 0">
+          <h4 style="margin:0 0 8px;color:var(--neon)">Skills Snapshot</h4>
+          <ul style="padding-left:18px;margin:0;color:var(--muted)">
+            <li>Web Exploitation / IDOR / SSRF</li>
+            <li>Network Forensics / Wireshark</li>
+            <li>Python tooling &amp; automation</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <footer>
+      <p>Designed with a hacker aesthetic • Proudly built by Sanjay — <span style="color:var(--muted)">open to freelance &amp; collaboration</span></p>
+    </footer>
+  </section>
+</div>
+
+<script>
+  // Matrix background
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = innerWidth, h = canvas.height = innerHeight;
+  const cols = Math.floor(w / 16) + 1;
+  let ypos = Array(cols).fill(0);
+
+  function matrix(){
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(0,255,153,0.85)';
+    ctx.font = '12px monospace';
+    ypos.forEach((y,ind) => {
+      const text = String.fromCharCode(33 + Math.random() * 94);
+      const x = ind * 16;
+      ctx.fillText(text, x, y);
+      if (y > 100 + Math.random() * 10000) ypos[ind] = 0;
+      else ypos[ind] = y + 14;
+    });
+  }
+  setInterval(matrix, 50);
+  window.addEventListener('resize', () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; cols = Math.floor(w / 16) + 1; ypos = Array(cols).fill(0); });
+
+  // Typed text
+  const words = ['Analyst','Researcher','CTF Builder','Bug Hunter'];
+  let wi = 0, ti = 0, erasing = false;
+  const el = document.getElementById('typed');
+  function typeLoop(){
+    const word = words[wi];
+    el.textContent = word.substring(0, ti);
+    if (!erasing && ti++ === word.length) { erasing = true; setTimeout(typeLoop, 1200); return; }
+    if (erasing && --ti === 0) { erasing = false; wi = (wi + 1) % words.length; }
+    setTimeout(typeLoop, erasing ? 60 : 110);
+  }
+  typeLoop();
+
+  // Console log animation
+  const consoleBox = document.getElementById('console');
+  const lines = [
+    "[+] Booting System v3.1...",
+    "[+] Initializing network interfaces...",
+    "[+] Loading exploit modules...",
+    "[+] Establishing secure shell...",
+    "[+] Connected to 192.168.1.0",
+    "[+] Importing reconnaissance scripts...",
+    "[+] System ready. Type 'help' for commands."
+  ];
+  let li = 0;
+  function typeConsole(){
+    if (li < lines.length){
+      consoleBox.textContent += lines[li] + '\n';
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+      li++;
+      setTimeout(typeConsole, 900);
+    }
+  }
+  typeConsole();
+
+  // Contact form (demo) — replace with real endpoint when ready
+  const form = document.getElementById('contactForm');
+  if (form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // Demo behaviour: show confirmation and reset
+      alert('Message submitted successfully! (demo)');
+      form.reset();
+
+      // Example: send to backend (uncomment and adapt when backend exists)
+      /*
+      const fd = new FormData(form);
+      fetch('/send_email.php', { method: 'POST', body: fd })
+        .then(r => r.text())
+        .then(txt => { alert(txt); form.reset(); })
+        .catch(() => alert('Error sending message.'));
+      */
+    });
+  }
+</script>
+
+</body>
+</html>
+// ...existing code...
